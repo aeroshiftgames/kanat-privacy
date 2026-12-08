@@ -182,7 +182,7 @@
       <div><strong>Geliştirici:</strong> AeroShift Games</div>
       <div><strong>İletişim:</strong> <a href="mailto:aeroshiftgames@gmail.com">aeroshiftgames@gmail.com</a></div>
       <div><strong>Yürürlük tarihi:</strong> 20 Ağustos 2026</div>
-      <div><strong>Son güncelleme:</strong> 18 Kasım 2026</div>
+      <div><strong>Son güncelleme:</strong> 8 Aralık 2026</div>
     </div>
 
     <h2>1. Genel Bakış</h2>
@@ -389,7 +389,8 @@
       <li><strong>Müzik:</strong> Kanat için özel olarak, PixelLab'ın yapay zekâ destekli müzik aracıyla üretilmiştir. Başka bir sanatçıya, plak şirketine veya telif birliğine ait kayıt içermez.</li>
       <li><strong>Ses efektleri:</strong> AeroShift Games tarafından sentezlenmiş özgün seslerdir; iki efekt PixelLab ile üretilmiştir.</li>
       <li><strong>Görseller:</strong> Kanat için özel olarak PixelLab ile üretilmiş ve AeroShift Games tarafından düzenlenmiştir.</li>
-      <li><strong>Yazı tipleri:</strong> Jersey 15 ve Jersey 25 (© The Soft Type Project Authors), SIL Open Font License 1.1 ile lisanslıdır.</li>
+      <li><strong>Yazı tipleri:</strong> Jersey 15 ve Jersey 25 (© The Soft Type Project Authors), SIL Open Font License 1.1 ile lisanslıdır. Açılış ekranında Archivo, IBM Plex Mono ve Plus Jakarta Sans kullanılır (SIL Open Font License 1.1).</li>
+      <li><strong>Açılış ekranı:</strong> AeroShift Games logosu ve açılış sesi AeroShift Games'e aittir. Godot Engine logosu © Andrea Calabró, Creative Commons Atıf 4.0 (CC BY 4.0) ile lisanslıdır.</li>
       <li><strong>Oyun motoru:</strong> Godot Engine, MIT lisansı ile lisanslıdır (<a href="https://godotengine.org/license" target="_blank" rel="noopener noreferrer">godotengine.org/license</a>).</li>
     </ul>
 
@@ -447,8 +448,43 @@
     <h2>8. Analitik ve Crash Raporlama</h2>
 
     <p>
-      Kanat'ın mevcut sürümünde Firebase Analytics, Firebase Crashlytics,
-      Facebook Analytics veya benzeri ayrı bir üçüncü taraf analiz/crash raporlama sistemi kullanılmamaktadır.
+      Kanat, oyunu iyileştirmek ve hataları düzeltmek için Google'ın <strong>Firebase</strong>
+      hizmetlerini kullanır:
+    </p>
+
+    <ul>
+      <li>
+        <strong>Firebase Analytics (Google Analytics for Firebase):</strong> oyunun nasıl oynandığına dair
+        istatistikler (ör. tur başlangıcı ve bitişi, skor, toplanan coin, ödüllü reklam isteği, oturum
+        süresi, uygulama sürümü, cihaz modeli, işletim sistemi sürümü, dil ve yaklaşık ülke/bölge).
+        Firebase, bu verileri cihazınızda oluşturulan rastgele bir uygulama örneği kimliğiyle ilişkilendirir.
+        <strong>Reklam kimliği (Android Advertising ID) toplanmaz</strong> ve bu veriler reklam
+        kişiselleştirme veya Google reklam ürünleri için kullanılmaz.
+      </li>
+      <li>
+        <strong>Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de</strong> analiz depolaması kapalıdır
+        (Google'ın Consent Mode özelliği): bu bölgelerdeki cihazlardan yalnızca tanımlayıcı içermeyen,
+        toplu ölçüm sinyalleri gönderilir.
+      </li>
+      <li>
+        <strong>Firebase Crashlytics:</strong> uygulama çöktüğünde veya donduğunda çökme raporu
+        (hata kaydı, uygulama sürümü, cihaz modeli, işletim sistemi sürümü, çökme anındaki bellek/disk
+        durumu ve rastgele bir kurulum kimliği). Bu raporlar yalnızca hataları bulup düzeltmek için kullanılır.
+      </li>
+      <li>
+        <strong>Firebase Remote Config:</strong> oyun ayarlarının (ör. denge veya özellik ayarları)
+        uygulama güncellemesi gerekmeden değiştirilebilmesi için yapılandırma değerleri indirilir;
+        bu sırada Firebase yukarıdaki uygulama örneği kimliğini kullanır.
+      </li>
+    </ul>
+
+    <p>
+      Firebase verileri Google tarafından AeroShift Games adına işlenir ve Google'ın sunucularında
+      (ABD dahil) saklanabilir. Crashlytics çökme raporları 90 gün, Analytics verileri ise Google
+      Analytics veri saklama ayarlarına göre saklanır. Ayrıntılar:
+      <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase gizlilik ve güvenlik</a>
+      ve <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a>.
+      Kanat; Facebook Analytics veya benzeri başka bir analiz hizmeti kullanmaz.
     </p>
 
     <h2>9. Çocukların Gizliliği</h2>
@@ -476,7 +512,7 @@
       <li><strong>Unity Technologies</strong> — reklam gösterimi ve reklam ölçümü (Unity Ads ve Unity LevelPlay / ironSource reklam aracılık platformu; reklamlar bu platform üzerinden birden fazla reklam ağına dağıtılabilir)</li>
       <li><strong>Liftoff Mobile, Inc. (Liftoff Monetize / Vungle)</strong> — Unity LevelPlay üzerinden reklam gösterimi ve ölçümü</li>
       <li><strong>InMobi Pte. Ltd.</strong> — Unity LevelPlay üzerinden reklam gösterimi ve ölçümü</li>
-      <li><strong>Google LLC</strong> — Google Play Billing ve oyun içi satın alma işlemleri; Google Play Games Hizmetleri (isteğe bağlı skor tablosu, başarımlar, bulut kayıt)</li>
+      <li><strong>Google LLC</strong> — Google Play Billing ve oyun içi satın alma işlemleri; Google Play Games Hizmetleri (isteğe bağlı skor tablosu, başarımlar, bulut kayıt); Firebase Analytics, Crashlytics ve Remote Config (oyun istatistikleri, çökme raporları ve uzaktan ayarlar — bkz. Bölüm 8)</li>
     </ul>
 
     <h2>11. Veri Saklama ve Silme</h2>
@@ -574,7 +610,7 @@
       <div><strong>Developer:</strong> AeroShift Games</div>
       <div><strong>Contact:</strong> <a href="mailto:aeroshiftgames@gmail.com">aeroshiftgames@gmail.com</a></div>
       <div><strong>Effective date:</strong> 20 August 2026</div>
-      <div><strong>Last updated:</strong> 18 November 2026</div>
+      <div><strong>Last updated:</strong> 8 December 2026</div>
     </div>
 
     <h2>1. Overview</h2>
@@ -777,7 +813,8 @@
       <li><strong>Music:</strong> created specifically for Kanat with PixelLab's AI-assisted music tool. It contains no recording owned by another artist, record label or collecting society.</li>
       <li><strong>Sound effects:</strong> original sounds synthesised by AeroShift Games; two effects were created with PixelLab.</li>
       <li><strong>Artwork:</strong> created specifically for Kanat with PixelLab and edited by AeroShift Games.</li>
-      <li><strong>Fonts:</strong> Jersey 15 and Jersey 25 (© The Soft Type Project Authors), licensed under the SIL Open Font License 1.1.</li>
+      <li><strong>Fonts:</strong> Jersey 15 and Jersey 25 (© The Soft Type Project Authors), licensed under the SIL Open Font License 1.1. The opening screen uses Archivo, IBM Plex Mono and Plus Jakarta Sans (SIL Open Font License 1.1).</li>
+      <li><strong>Opening screen:</strong> the AeroShift Games logo and the opening sound belong to AeroShift Games. Godot Engine logo © Andrea Calabró, licensed under Creative Commons Attribution 4.0 (CC BY 4.0).</li>
       <li><strong>Game engine:</strong> Godot Engine, licensed under the MIT licence (<a href="https://godotengine.org/license" target="_blank" rel="noopener noreferrer">godotengine.org/license</a>).</li>
     </ul>
 
@@ -836,9 +873,42 @@
     <h2>8. Analytics and Crash Reporting</h2>
 
     <p>
-      The current version of Kanat does not use Firebase Analytics,
-      Firebase Crashlytics, Facebook Analytics or a separate comparable
-      third-party analytics or crash-reporting service.
+      Kanat uses Google's <strong>Firebase</strong> services to improve the game and fix bugs:
+    </p>
+
+    <ul>
+      <li>
+        <strong>Firebase Analytics (Google Analytics for Firebase):</strong> statistics about how the game is
+        played (e.g. run start and end, score, coins collected, rewarded-ad requests, session length,
+        app version, device model, OS version, language and approximate country/region). Firebase links
+        this data to a random app-instance identifier created on your device.
+        <strong>The advertising ID (Android Advertising ID) is not collected</strong>, and this data is not
+        used for ad personalization or for Google's advertising products.
+      </li>
+      <li>
+        <strong>In the European Economic Area, the United Kingdom and Switzerland</strong> analytics storage
+        is turned off (Google Consent Mode): devices in these regions only send aggregate measurement
+        signals without identifiers.
+      </li>
+      <li>
+        <strong>Firebase Crashlytics:</strong> a crash report when the app crashes or freezes (stack trace,
+        app version, device model, OS version, memory/disk state at the time of the crash and a random
+        installation identifier). These reports are used only to find and fix bugs.
+      </li>
+      <li>
+        <strong>Firebase Remote Config:</strong> configuration values are downloaded so game settings
+        (e.g. balance or feature settings) can change without an app update; Firebase uses the
+        app-instance identifier above for this.
+      </li>
+    </ul>
+
+    <p>
+      Firebase data is processed by Google on behalf of AeroShift Games and may be stored on Google's
+      servers (including in the United States). Crashlytics crash reports are kept for 90 days; Analytics
+      data is kept according to the Google Analytics data-retention settings. Details:
+      <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy and security</a>
+      and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.
+      Kanat does not use Facebook Analytics or any other comparable analytics service.
     </p>
 
     <h2>9. Children's Privacy</h2>
@@ -866,7 +936,7 @@
       <li><strong>Unity Technologies</strong> — advertising delivery and measurement (Unity Ads and the Unity LevelPlay / ironSource ad mediation platform; ads may be served through several ad networks via this platform)</li>
       <li><strong>Liftoff Mobile, Inc. (Liftoff Monetize / Vungle)</strong> — advertising delivery and measurement via Unity LevelPlay</li>
       <li><strong>InMobi Pte. Ltd.</strong> — advertising delivery and measurement via Unity LevelPlay</li>
-      <li><strong>Google LLC</strong> — Google Play Billing and in-app purchases; Google Play Games Services (optional leaderboards, achievements, cloud save)</li>
+      <li><strong>Google LLC</strong> — Google Play Billing and in-app purchases; Google Play Games Services (optional leaderboards, achievements, cloud save); Firebase Analytics, Crashlytics and Remote Config (game statistics, crash reports and remote settings — see Section 8)</li>
     </ul>
 
     <h2>11. Data Retention and Deletion</h2>
